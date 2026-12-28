@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLICK RENT — Sewa Keyboard Mekanikal</title>
+  <meta name="description" content="CLICK RENT — Rental keyboard mekanikal Royal Kludge RK75 dengan paket harian, mingguan, dan bulanan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090710;
+      --bg-soft: #110d1f;
+      --card: #161129;
+      --card-hover: #1c1635;
+      --border: rgba(168, 85, 247, 0.22);
+      --border-strong: rgba(168, 85, 247, 0.55);
+      --primary: #8b5cf6;
+      --primary-bright: #a855f7;
+      --accent: #c084fc;
+      --text: #f8fafc;
+      --muted: #a1a1aa;
+      --wa: #22c55e;
+      --wa-hover: #16a34a;
+      --radius: 18px;
+      --container: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(900px 500px at 12% 0%, rgba(139, 92, 246, 0.24), transparent 60%),
+        radial-gradient(700px 450px at 90% 18%, rgba(168, 85, 247, 0.16), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 7, 16, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 74px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.9rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 28px rgba(168, 85, 247, 0.5);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--border-strong);
+      background: rgba(139, 92, 246, 0.12);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #052e16;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
+      color: #fff;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+      line-height: 1.04;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .text-gradient {
+      background: linear-gradient(90deg, var(--accent), #e9d5ff, #8b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-stats div strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    .hero-stats div span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .media-frame {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(139, 92, 246, 0.16);
+      aspect-ratio: 4 / 3;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-fallback {
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 24px;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.16), rgba(17, 13, 31, 0.96));
+      color: var(--muted);
+    }
+
+    .photo-fallback span {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+
+    .photo-fallback code {
+      background: rgba(168, 85, 247, 0.2);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .photo-fallback small {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 44px;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Grid cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+      transform: translateY(-3px);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Product spotlight */
+    .product-box {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(22, 17, 41, 0.95), rgba(33, 21, 58, 0.85));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .product-info h3 {
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .product-info p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: #e4e4e7;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(139, 92, 246, 0.25);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Pricing */
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 30px 26px;
+    }
+
+    .price-card.featured {
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.2), rgba(22, 17, 41, 0.98) 55%);
+      border-color: var(--primary-bright);
+      box-shadow: 0 18px 44px rgba(139, 92, 246, 0.22);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .price-tier {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .price-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .price-unit {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .price-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+    }
+
+    /* Video */
+    .video-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-note {
+      text-align: center;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .video-note a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Location */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .location-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contact-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 12px;
+    }
+
+    .contact-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 2px;
+    }
+
+    .contact-item strong {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .location-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(9, 7, 16, 0.9);
+      padding: 36px 0;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-copy {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .product-box,
+      .location-grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 44px 0 36px;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        background: #0d0919;
+        border-bottom: 1px solid var(--border);
+        padding: 10px 16px 16px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        width: 100%;
+        padding: 12px 4px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .nav-links a:last-child {
+        border-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="CLICK RENT Home">
+        <span class="brand-mark">C</span>
+        <span>CLICK RENT</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#solusi">Solusi</a>
+        <a href="#produk">Produk</a>
+        <a href="#harga">Harga</a>
+        <a href="#video">Video</a>
+        <a href="#lokasi">Lokasi</a>
+      </nav>
+
+      <a
+        class="btn btn-primary nav-cta"
+        href="https://wa.me/6281946740630?text=Halo%20CLICK%20RENT%2C%20saya%20mau%20tanya%20sewa%20keyboard%20Royal%20Kludge%20RK75."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Sewa via WA
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Rental Keyboard Mekanikal</span>
+          <h1>CLICK IT. <span class="text-gradient">Rasakan Tanpa Beli Mahal.</span></h1>
+          <p>
+            Pengin ngerasain sensasi ngetik dan gaming pakai keyboard mekanikal
+            <strong>Royal Kludge RK75</strong>? Sewa fleksibel harian, mingguan, atau bulanan di
+            <strong>CLICK RENT</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="#harga" class="btn btn-primary">Lihat Paket Harga</a>
+            <a
+              href="https://wa.me/6281946740630?text=Halo%20CLICK%20RENT%2C%20saya%20mau%20sewa%20keyboard%20Royal%20Kludge%20RK75."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              Chat WhatsApp
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong>Rp 25rb</strong>
+              <span>Mulai dari harian</span>
+            </div>
+            <div>
+              <strong>RK75</strong>
+              <span>Unit siap pakai</span>
+            </div>
+            <div>
+              <strong>Fleksibel</strong>
+              <span>Harian sampai bulanan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="media-frame">
+          <img
+            src="hero-keyboard.jpg"
+            alt="Keyboard mekanikal CLICK RENT"
+            class="js-photo"
+            data-label="hero-keyboard.jpg"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Solusi Click Rent -->
+    <section id="solusi">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Solusi Click Rent</span>
+          <h2>Cara Pintar Coba Keyboard Mekanikal</h2>
+          <p>Nggak perlu langsung keluar budget besar kalau cuma mau ngetes feel, butuh untuk proyek, atau ganti suasana setup meja.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box">01</div>
+            <h3>Coba Sebelum Beli</h3>
+            <p>Tes langsung kenyamanan layout 75% dan rasa ngetiknya di meja lo sendiri sebelum mutusin beli unit baru.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">02</div>
+            <h3>Hemat & Fleksibel</h3>
+            <p>Pilih durasi sesuai kebutuhan — mulai dari harian buat event atau tugas, sampai bulanan buat kerja harian.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">03</div>
+            <h3>Order Praktis</h3>
+            <p>Cek ketersediaan dan langsung booking cepat lewat WhatsApp tanpa proses yang ribet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Produk -->
+    <section id="produk">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Unit Tersedia</span>
+          <h2>Royal Kludge RK75</h2>
+          <p>Keyboard mekanikal ringkas yang nyaman dipakai kerja, ngetik tugas, maupun sesi gaming.</p>
+        </div>
+
+        <div class="product-box">
+          <div class="media-frame">
+            <img
+              src="produk-rk75.jpg"
+              alt="Royal Kludge RK75 di CLICK RENT"
+              class="js-photo"
+              data-label="produk-rk75.jpg"
+            >
+          </div>
+
+          <div class="product-info">
+            <h3>Royal Kludge RK75</h3>
+            <p>
+              Salah satu pilihan favorit buat setup rapi di meja sempit maupun setup gaming penuh.
+              Siap dipakai langsung untuk kebutuhan harian lo.
+            </p>
+            <ul class="feature-list">
+              <li>Layout 75% ringkas, hemat ruang meja dan tetap lengkap</li>
+              <li>Nyaman untuk ngetik lama, coding, maupun main game</li>
+              <li>Kondisi unit dicek dan dirawat sebelum disewakan</li>
+              <li>Tersedia pilihan paket harian, mingguan, dan bulanan</li>
+            </ul>
+            <a
+              class="btn btn-primary"
+              href="https://wa.me/6281946740630?text=Halo%20CLICK%20RENT%2C%20apakah%20Royal%20Kludge%20RK75%20sedang%20ready%20untuk%20disewa%3F"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Tanya Ketersediaan Unit
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Harga -->
+    <section id="harga">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Daftar Harga</span>
+          <h2>Pilih Paket Sewa CLICK RENT</h2>
+          <p>Harga simpel dan transparan. Tinggal pilih paket lalu konfirmasi jadwal lewat WhatsApp.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card price-card">
+            <div>
+              <div class="price-tier">Harian</div>
+              <div class="price-value">Rp 25.000</div>
+              <div class="price-unit">per hari</div>
+              <p class="price-desc">Pas buat coba feel sebentar, kebutuhan event, atau pemakaian singkat 1–2 hari.</p>
+            </div>
+            <a
+              class="btn btn-outline btn-block"
+              href="https://wa.me/6281946740630?text=Halo%20CLICK%20RENT%2C%20saya%20mau%20booking%20Royal%20Kludge%20RK75%20Paket%20Harian%20(Rp%2025.000)."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Pilih Paket Harian
+            </a>
+          </article>
+
+          <article class="card price-card featured">
+            <span class="popular-tag">Paling Hemat</span>
+            <div>
+              <div class="price-tier">Mingguan</div>
+              <div class="price-value">Rp 55.000</div>
+              <div class="price-unit">per minggu</div>
+              <p class="price-desc">Pilihan paling pas buat ngerasain pengalaman penuh selama seminggu dengan harga jauh lebih irit.</p>
+            </div>
+            <a
+              class="btn btn-primary btn-block"
+              href="https://wa.me/6281946740630?text=Halo%20CLICK%20RENT%2C%20saya%20mau%20booking%20Royal%20Kludge%20RK75%20Paket%20Mingguan%20(Rp%2055.000)."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Pilih Paket Mingguan
+            </a>
+          </article>
+
+          <article class="card price-card">
+            <div>
+              <div class="price-tier">Bulanan</div>
+              <div class="price-value">Rp 150.000</div>
+              <div class="price-unit">per bulan</div>
+              <p class="price-desc">Cocok buat kerja, kuliah, atau gaming rutin sebulan penuh tanpa harus langsung beli keyboard baru.</p>
+            </div>
+            <a
+              class="btn btn-outline btn-block"
+              href="https://wa.me/6281946740630?text=Halo%20CLICK%20RENT%2C%20saya%20mau%20booking%20Royal%20Kludge%20RK75%20Paket%20Bulanan%20(Rp%20150.000)."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Pilih Paket Bulanan
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video YouTube -->
+    <section id="video">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Preview Video</span>
+          <h2>Lihat & Dengar Langsung di YouTube</h2>
+          <p>Cek tampilan dan suaranya sebelum lo tentuin paket sewa.</p>
+        </div>
+
+        <div class="video-wrap">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/7ETE-fCrK5I"
+              title="Video preview CLICK RENT"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p class="video-note">
+            Kalau video tidak muncul saat dibuka offline,
+            <a href="https://www.youtube.com/watch?v=7ETE-fCrK5I" target="_blank" rel="noopener noreferrer">
+              tonton langsung di YouTube
+            </a>
+            (otomatis normal saat sudah di-upload ke GitHub Pages).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lokasi & Kontak -->
+    <section id="lokasi">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Lokasi & Kontak</span>
+          <h2>Ambil Unit atau Hubungi Kami</h2>
+          <p>Cek foto toko, buka titik lokasi di Google Maps, atau langsung chat WhatsApp hotline CLICK RENT.</p>
+        </div>
+
+        <div class="location-grid">
+          <div class="media-frame">
+            <img
+              src="foto-toko.jpg"
+              alt="Foto lokasi toko CLICK RENT"
+              class="js-photo"
+              data-label="foto-toko.jpg"
+            >
+          </div>
+
+          <div class="card location-card">
+            <div>
+              <h3>CLICK RENT — Store & Hotline</h3>
+              <p>Silakan konfirmasi jadwal pengambilan atau pengembalian unit lebih dulu lewat WhatsApp supaya unit langsung disiapin.</p>
+
+              <div class="contact-item">
+                <small>WhatsApp Hotline</small>
+                <strong>0819-4674-0630</strong>
+              </div>
+
+              <div class="contact-item">
+                <small>Titik Google Maps</small>
+                <strong>Klik tombol Buka Maps di bawah untuk rute langsung</strong>
+              </div>
+            </div>
+
+            <div class="location-actions">
+              <a
+                class="btn btn-primary"
+                href="https://maps.app.goo.gl/vEHUbtCM6uD3ZGg88"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Google Maps
+              </a>
+              <a
+                class="btn btn-wa"
+                href="https://wa.me/6281946740630?text=Halo%20CLICK%20RENT%2C%20saya%20mau%20tanya%20lokasi%20dan%20cara%20ambil%20keyboard."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Chat WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">C</span>
+        <span>CLICK RENT</span>
+      </a>
+
+      <div class="footer-links">
+        <a href="#solusi">Solusi</a>
+        <a href="#produk">Produk</a>
+        <a href="#harga">Harga</a>
+        <a href="#video">Video</a>
+        <a href="#lokasi">Lokasi</a>
+      </div>
+
+      <p class="footer-copy">© 2026 CLICK RENT. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    function showPhotoFallback(img) {
+      if (!img || !img.parentNode) return;
+      const box = document.createElement("div");
+      box.className = "photo-fallback";
+
+      const title = document.createElement("span");
+      title.textContent = "Foto belum ditemukan";
+
+      const file = document.createElement("code");
+      file.textContent = img.dataset.label || img.getAttribute("src");
+
+      const hint = document.createElement("small");
+      hint.textContent = "Taruh file ini di folder yang sama dengan index.html";
+
+      box.append(title, file, hint);
+      img.replaceWith(box);
+    }
+
+    document.querySelectorAll(".js-photo").forEach(function (img) {
+      if (img.complete && img.naturalWidth === 0) {
+        showPhotoFallback(img);
+      } else {
+        img.addEventListener("error", function () {
+          showPhotoFallback(img);
+        }, { once: true });
+      }
+    });
+  </script>
+</body>
+</html>
